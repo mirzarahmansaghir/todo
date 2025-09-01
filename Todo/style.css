@@ -1,0 +1,162 @@
+:root {
+  --primary: #2563eb;
+  --bg: #f7fbff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Inter, Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  margin: 0;
+  display: flex;
+  min-height: 100vh;
+  align-items: center;
+  justify-content: center;
+  padding: 10px; /* padding for small screens */
+}
+
+.todo-app {
+  width: 96%;
+  max-width: 520px;
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(2,6,23,.08);
+}
+
+h1 {
+  text-align: center;
+  margin: 0 0 12px;
+}
+
+form {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+input {
+  flex: 1;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #e6eefc;
+}
+
+button {
+  background: var(--primary);
+  color: #fff;
+  border: 0;
+  padding: 10px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+#taskList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.task {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #f1f5f9;
+}
+
+.task.completed {
+  opacity: .6;
+  text-decoration: line-through;
+}
+
+.task .title {
+  flex: 1;
+  word-wrap: break-word;
+}
+
+.task button {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  padding: 6px;
+}
+
+.todo-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+  color: #475569;
+}
+
+/* --- Responsive --- */
+
+/* Tablets */
+@media (max-width: 768px) {
+  .todo-app {
+    padding: 16px;
+  }
+
+  input, button {
+    padding: 8px 10px;
+    font-size: 0.9rem;
+  }
+
+  .task {
+    padding: 8px;
+    gap: 8px;
+  }
+
+  .todo-footer {
+    flex-direction: column;
+    gap: 6px;
+    align-items: flex-start;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .todo-app {
+    width: 100%;
+    padding: 12px;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+  }
+
+  form {
+    flex-direction: column;
+  }
+
+  input, button {
+    width: 100%;
+    padding: 10px;
+    font-size: 0.9rem;
+  }
+
+  .buttons-row {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .task {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 8px;
+  }
+
+  .task .title {
+    word-break: break-word;
+  }
+}
